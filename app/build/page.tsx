@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 
 const productColors: Record<string, string> = {
   focusstation: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+  practiloop: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
 };
 
 export default function BuildPage() {
