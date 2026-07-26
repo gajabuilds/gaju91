@@ -47,6 +47,8 @@ const PaginationLink = ({
 }: PaginationLinkProps) => (
   <a
     aria-current={isActive ? 'page' : undefined}
+    target="_blank"
+    rel="noopener noreferrer"
     className={cn(
       buttonVariants({
         variant: isActive ? 'outline' : 'ghost',

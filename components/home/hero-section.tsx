@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowDown } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/new-tab-link";
 
 export function HeroSection() {
   return (

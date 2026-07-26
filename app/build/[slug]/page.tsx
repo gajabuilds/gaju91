@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/new-tab-link";
 import Image from "next/image";
 import { getAllBuildLogs, getBuildLogBySlug } from "@/lib/mdx";
 import { MDXContent } from "@/components/mdx-content";

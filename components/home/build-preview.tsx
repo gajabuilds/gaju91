@@ -1,5 +1,5 @@
 import { getAllBuildLogs } from "@/lib/mdx";
-import Link from "next/link";
+import Link from "@/components/new-tab-link";
 import { formatDate } from "@/lib/utils";
 
 export function BuildPreview() {

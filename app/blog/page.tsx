@@ -1,5 +1,5 @@
 import { getAllPosts } from "@/lib/mdx";
-import Link from "next/link";
+import Link from "@/components/new-tab-link";
 import { formatDate } from "@/lib/utils";
 import { SubscribeForm } from "@/components/subscribe-form";
 import type { Metadata } from "next";

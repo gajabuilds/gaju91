@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/new-tab-link";
 import { Github, Newspaper } from "lucide-react";
 
 const navLinks = [

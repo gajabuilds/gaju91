@@ -1,7 +1,7 @@
 import { clientProjects } from "@/lib/data/projects";
 import { ProjectCard } from "@/components/projects/project-card";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import Link from "@/components/new-tab-link";
 
 export function FeaturedProjects() {
   const featured = clientProjects.slice(0, 3);

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/new-tab-link";
 import Image from "next/image";
 import { getLatestRelease } from "@/lib/github";
 import type { Metadata } from "next";
@@ -79,6 +79,8 @@ export default async function FocusStationPage() {
                           ? release.asset.browser_download_url
                           : "https://github.com/gaju91/focusStation/releases/latest"
                       }
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 h-9 px-4 rounded-md bg-foreground text-background text-sm font-medium hover:opacity-90 transition-opacity"
                     >
                       Download

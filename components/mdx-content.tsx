@@ -103,6 +103,8 @@ const components = {
         className
       )}
       {...props}
+      target="_blank"
+      rel={props.rel ?? "noopener noreferrer"}
     />
   ),
   strong: ({ className, ...props }: ComponentPropsWithoutRef<"strong">) => (
