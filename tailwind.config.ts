@@ -8,6 +8,12 @@ const config: Config = {
     './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    // One content width for every page and the navbar, so their edges line up.
+    container: {
+      center: true,
+      padding: { DEFAULT: '1.25rem', sm: '1.5rem', lg: '2rem' },
+      screens: { '2xl': '1200px' },
+    },
     extend: {
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',

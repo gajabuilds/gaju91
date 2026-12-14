@@ -1,11 +1,8 @@
 export interface ContactFormData {
   name: string;
   email: string;
+  company?: string;
+  timeline: string;
   message: string;
-}
-
-export interface SocialLink {
-  name: string;
-  url: string;
-  icon: string;
+  _gotcha?: string;
 }

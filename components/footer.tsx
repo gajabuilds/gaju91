@@ -1,80 +1,103 @@
 import Link from "@/components/new-tab-link";
-import { Github, Newspaper } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Github, Mail, Newspaper } from "lucide-react";
+import { getAllCaseStudies } from "@/lib/mdx";
 
-const navLinks = [
+const siteLinks = [
   { href: "/projects", label: "Work" },
-  { href: "/blog", label: "Writing" },
+  { href: "/open-source", label: "Open Source" },
   { href: "/contact", label: "Contact" },
 ];
 
-const socialLinks = [
-  {
-    href: "https://github.com/gaju91",
-    label: "GitHub",
-    icon: Github,
-  },
-  {
-    href: "https://gajuhere.medium.com",
-    label: "Medium",
-    icon: Newspaper,
-  },
+const elsewhere = [
+  { href: "https://github.com/gaju91", label: "GitHub", icon: Github },
+  { href: "https://gajuhere.medium.com", label: "Medium", icon: Newspaper },
+  { href: "mailto:gajanand742@gmail.com", label: "Email", icon: Mail },
 ];
 
-export function Footer() {
+const linkClass = "text-muted-foreground hover:text-foreground transition-colors";
+
+function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <footer className="border-t mt-32">
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          <div>
-            <Link
-              href="/"
-              className="text-lg font-semibold tracking-[-0.02em]"
-            >
-              Gajanand Sharma
+    <div>
+      <h4 className="text-sm font-medium uppercase tracking-[0.12em] text-muted-foreground/80 mb-4">
+        {title}
+      </h4>
+      <ul className="space-y-2.5">{children}</ul>
+    </div>
+  );
+}
+
+export function Footer() {
+  const caseStudies = getAllCaseStudies();
+
+  return (
+    <footer className="border-t mt-24">
+      <div className="container py-14">
+        <div className="grid grid-cols-2 md:grid-cols-[1.6fr_1fr_1fr_1fr] gap-10">
+          <div className="col-span-2 md:col-span-1">
+            <Link href="/" aria-label="Gajanand Sharma, home" className="inline-flex items-center gap-3">
+              <Image
+                src="/logo.png"
+                alt=""
+                width={160}
+                height={160}
+                className="h-10 w-10 rounded-full ring-1 ring-border"
+              />
+              <span className="text-lg font-semibold tracking-[-0.02em]">Gajanand Sharma</span>
             </Link>
-            <p className="text-sm text-muted-foreground mt-2 max-w-xs leading-relaxed">
-              AI-powered backend systems, workflow automation, and SaaS
-              development.
+            <p className="text-muted-foreground mt-4 max-w-xs leading-relaxed">
+              AI agents that do real work, and the backends behind them.
             </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 mt-5 font-medium hover:opacity-80 transition-opacity"
+            >
+              Send the Brief
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
-          <div>
-            <h4 className="text-sm font-medium mb-3">Navigate</h4>
-            <ul className="space-y-2">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Column title="AI Work">
+            {caseStudies.map((study) => (
+              <li key={study.slug}>
+                <Link href={`/projects/${study.slug}`} className={linkClass}>
+                  {study.slug === "agentic-commerce" ? "Agentic Commerce" : study.title}
+                </Link>
+              </li>
+            ))}
+          </Column>
 
-          <div>
-            <h4 className="text-sm font-medium mb-3">Links</h4>
-            <div className="flex items-center gap-3">
-              {socialLinks.map((link) => (
+          <Column title="Site">
+            {siteLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className={linkClass}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </Column>
+
+          <Column title="Elsewhere">
+            {elsewhere.map((link) => (
+              <li key={link.label}>
                 <a
-                  key={link.label}
                   href={link.href}
-                  target="_blank"
+                  target={link.href.startsWith("http") ? "_blank" : undefined}
                   rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  aria-label={link.label}
+                  className={`${linkClass} inline-flex items-center gap-2`}
                 >
                   <link.icon className="h-4 w-4" />
+                  {link.label}
                 </a>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </Column>
         </div>
 
-        <div className="border-t mt-10 pt-6 text-center text-xs text-muted-foreground">
+        <div className="border-t mt-12 pt-6 flex flex-col sm:flex-row gap-2 justify-between text-sm text-muted-foreground">
           <span>&copy; {new Date().getFullYear()} Gajanand Sharma</span>
+          <span>Based in India (IST) · Working with clients worldwide</span>
         </div>
       </div>
     </footer>

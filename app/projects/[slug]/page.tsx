@@ -47,7 +47,7 @@ export default function CaseStudyPage({ params }: Props) {
   const phones = study.media.filter((m) => m.kind === "phone");
 
   return (
-    <article className="container mx-auto px-4 pt-24 pb-16 max-w-4xl">
+    <article className="container pt-24 pb-16 max-w-4xl">
       <Link
         href="/projects"
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10"

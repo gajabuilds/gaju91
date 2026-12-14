@@ -19,14 +19,14 @@ export const metadata: Metadata = {
   title: data.title,
   description: data.subtitle,
   alternates: {
-    canonical: "https://gajanand.info/tools/focusstation/guide",
+    canonical: "https://gajanand.info/open-source/focusstation/guide",
   },
   openGraph: {
     title: data.title,
     description: data.subtitle,
     type: "article",
     publishedTime: data.date,
-    url: "https://gajanand.info/tools/focusstation/guide",
+    url: "https://gajanand.info/open-source/focusstation/guide",
   },
 };
 
@@ -37,9 +37,9 @@ export default function FocusStationGuidePage() {
   )} min read`;
 
   return (
-    <article className="container mx-auto px-4 pt-24 pb-16 max-w-2xl">
+    <article className="container pt-24 pb-16 max-w-2xl">
       <Link
-        href="/tools/focusstation"
+        href="/open-source/focusstation"
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10"
       >
         <ArrowLeft className="h-3.5 w-3.5" />

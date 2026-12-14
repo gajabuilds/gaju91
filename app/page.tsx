@@ -1,19 +1,22 @@
 import { HeroSection } from "@/components/home/hero-section";
-import { ServicesPillars } from "@/components/home/services-pillars";
-import { FeaturedProjects } from "@/components/home/featured-projects";
-import { BuildPreview } from "@/components/home/build-preview";
+import { AiWork } from "@/components/home/ai-work";
+import { AgentPrinciples } from "@/components/home/agent-principles";
+import { ClientWork } from "@/components/home/client-work";
+import { HowIWork } from "@/components/home/how-i-work";
+import { BriefCta } from "@/components/home/brief-cta";
 import { ScrollFocusSection } from "@/components/home/scroll-focus-section";
 import { personSchema } from "@/lib/structured-data";
 import type { Metadata } from "next";
 
+const description =
+  "I build AI agents that do real work, and prove it: checked against real evidence and measured with evals, from the first brief to production. 6+ years building production systems.";
+
 export const metadata: Metadata = {
-  title: "Gajanand Sharma — AI Engineering, Backend Architecture & Automation",
-  description:
-    "I build AI-powered backend systems, automate business operations, and ship products that scale. 6+ years building systems for startups and enterprises.",
+  title: "Gajanand Sharma — AI agents and the backends behind them",
+  description,
   openGraph: {
-    title: "Gajanand Sharma — AI Engineering, Backend Architecture",
-    description:
-      "I build AI-powered backend systems, automate business operations, and ship products that scale.",
+    title: "Gajanand Sharma — AI agents and the backends behind them",
+    description,
     url: "https://gajanand.info",
   },
   alternates: {
@@ -35,18 +38,28 @@ export default function HomePage() {
           <HeroSection />
         </ScrollFocusSection>
         <ScrollFocusSection>
-          <div className="container mx-auto px-4">
-            <ServicesPillars />
+          <div className="container">
+            <AiWork />
           </div>
         </ScrollFocusSection>
         <ScrollFocusSection>
-          <div className="container mx-auto px-4">
-            <FeaturedProjects />
+          <div className="container">
+            <AgentPrinciples />
           </div>
         </ScrollFocusSection>
         <ScrollFocusSection>
-          <div className="container mx-auto px-4">
-            <BuildPreview />
+          <div className="container">
+            <ClientWork />
+          </div>
+        </ScrollFocusSection>
+        <ScrollFocusSection>
+          <div className="container">
+            <HowIWork />
+          </div>
+        </ScrollFocusSection>
+        <ScrollFocusSection>
+          <div className="container">
+            <BriefCta />
           </div>
         </ScrollFocusSection>
       </div>

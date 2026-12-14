@@ -1,20 +1,8 @@
-import { getAllPosts, getAllBuildLogs, getAllCaseStudies } from "@/lib/mdx";
+import { getAllCaseStudies } from "@/lib/mdx";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const blogPosts = getAllPosts().map((post) => ({
-    url: `https://gajanand.info/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
 
-  const buildLogs = getAllBuildLogs().map((log) => ({
-    url: `https://gajanand.info/build/${log.slug}`,
-    lastModified: new Date(log.date),
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
 
   const caseStudies = getAllCaseStudies().map((study) => ({
     url: `https://gajanand.info/projects/${study.slug}`,
@@ -37,25 +25,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: "https://gajanand.info/blog",
+      url: "https://gajanand.info/open-source",
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.9,
     },
     {
-      url: "https://gajanand.info/build",
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
-    },
-    {
-      url: "https://gajanand.info/tools",
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
-    },
-    {
-      url: "https://gajanand.info/tools/focusstation",
+      url: "https://gajanand.info/open-source/focusstation",
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.9,
@@ -68,5 +44,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...routes, ...caseStudies, ...blogPosts, ...buildLogs];
+  return [...routes, ...caseStudies];
 }
