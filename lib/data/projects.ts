@@ -6,7 +6,7 @@ export const projects: Project[] = [
     description:
       "A comprehensive patient-management platform serving modern clinics, hospitals, and telehealth providers. Handles appointment scheduling, real-time patient data analytics, and secure health records at scale.",
     role: "Lead Backend Engineer",
-    status: "client-work",
+    badge: "client",
     challenge:
       "The client needed a HIPAA-compliant platform capable of handling thousands of concurrent patient sessions with sub-second response times, deployed across multiple geographic regions.",
     result:
@@ -18,7 +18,7 @@ export const projects: Project[] = [
     description:
       "A real-time industrial IoT asset monitoring platform that tracks machinery, pipelines, and hardware at scale using MQTT-based messaging and cloud infrastructure.",
     role: "Backend Architect",
-    status: "client-work",
+    badge: "client",
     challenge:
       "A manufacturing plant needed to ingest and process millions of sensor data points per day from hundreds of IoT devices, with anomaly detection triggering alerts within 5 seconds of occurrence.",
     result:
@@ -30,7 +30,7 @@ export const projects: Project[] = [
     description:
       "A personalized workout tracking application with goal setting, activity logging, and progress analytics. Designed as a virtual personal trainer with real-time updates and intuitive visualizations.",
     role: "Full Stack Engineer",
-    status: "client-work",
+    badge: "client",
     challenge:
       "The fitness startup needed to go from concept to launch in under 3 months with a small budget, requiring a fast iteration cycle and a tech stack that could scale with user growth.",
     result:
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     description:
       "A microservices-based queue management platform leveraging gRPC and Protocol Buffers for high-performance inter-service communication. Built for companies handling large-scale event-driven data flows.",
     role: "Systems Engineer",
-    status: "client-work",
+    badge: "client",
     challenge:
       "The existing queue system used REST-based communication between services, creating latency bottlenecks at 10K+ concurrent messages. The client needed sub-10ms inter-service latency at scale.",
     result:
@@ -54,7 +54,8 @@ export const projects: Project[] = [
     description:
       "I spent months building a complete SaaS platform for employee referrals — multi-tenant, Slack bot, kanban pipeline, Docker deployment, and a full marketing site. It didn't take off commercially. But I shipped something real, and I learned more from this failure than from any success.",
     role: "Solo Founder & Engineer",
-    status: "lessons-learned",
+    badge: "personal",
+    resultLabel: "What I Learned",
     challenge:
       "Could I build and launch a complete B2B SaaS product entirely solo? I wanted to test every skill — full-stack development, DevOps, product design, marketing, and sales — all at once.",
     result:
@@ -75,10 +76,4 @@ export const projects: Project[] = [
   },
 ];
 
-export const clientProjects = projects.filter(
-  (p) => p.status === "client-work"
-);
-
-export const lessonsLearned = projects.filter(
-  (p) => p.status === "lessons-learned"
-);
+export const clientProjects = projects.filter((p) => p.badge === "client");

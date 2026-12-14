@@ -2,7 +2,9 @@ export interface Project {
   title: string;
   description: string;
   role: string;
-  status: "client-work" | "lessons-learned";
+  badge: "client" | "personal";
+  /** The heading for result, when the project is a lesson rather than a result. */
+  resultLabel?: string;
   challenge: string;
   result: string;
   technologies: string[];

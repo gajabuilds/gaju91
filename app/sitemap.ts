@@ -1,4 +1,4 @@
-import { getAllPosts, getAllBuildLogs } from "@/lib/mdx";
+import { getAllPosts, getAllBuildLogs, getAllCaseStudies } from "@/lib/mdx";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -14,6 +14,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(log.date),
     changeFrequency: "monthly" as const,
     priority: 0.8,
+  }));
+
+  const caseStudies = getAllCaseStudies().map((study) => ({
+    url: `https://gajanand.info/projects/${study.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
   }));
 
   const routes = [
@@ -61,5 +68,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [...routes, ...blogPosts, ...buildLogs];
+  return [...routes, ...caseStudies, ...blogPosts, ...buildLogs];
 }

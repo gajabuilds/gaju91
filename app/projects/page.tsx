@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Case studies of backend systems, IoT platforms, and SaaS products I've architected and shipped.",
+    "AI agents I've designed and shipped, with full case studies, and the production systems behind them.",
   alternates: {
     canonical: "https://gajanand.info/projects",
   },
@@ -18,9 +18,8 @@ export default function ProjectsPage() {
           Work
         </h1>
         <p className="text-muted-foreground max-w-xl">
-          Every project tells a story. Here are the systems I&apos;ve built, the
-          problems I&apos;ve solved, and the lessons that shaped how I
-          engineer.
+          AI agents I&apos;ve built, and the production systems behind
+          them.
         </p>
       </div>
       <ProjectsGrid />

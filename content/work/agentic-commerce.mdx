@@ -1,0 +1,97 @@
+---
+title: "An AI shopping agent for Saudi Arabia, Arabic first"
+summary: "A live pilot I designed and built in about two months. Shoppers describe what they need in Arabic or English. The agent searches Saudi stores in both languages at once, builds a ranking for that exact need, scores every product against it with a reason for each score, and learns from the shopper's searches and saves to suggest what to look at next."
+badge: "client"
+role: "Designed and built end to end"
+status: "Live pilot"
+order: 1
+stack: ["NestJS", "TypeScript", "Python", "FastAPI", "Claude", "Cohere", "Postgres", "React Native", "Docker", "GitHub Actions"]
+metrics:
+  - value: "One search"
+    label: "many Saudi stores, in Arabic and English at once, in one ranked list"
+  - value: "Up to 12"
+    label: "weighted criteria built for each search, with a match score per product"
+  - value: "Personal"
+    label: "suggestions from the shopper's own searches and saves, with consent"
+  - value: "~2 months"
+    label: "from brief to a live pilot on Android and web"
+media:
+  - src: "/work/agentic-commerce/02-results.webp"
+    alt: "Ranked results with a match score and why each product fits"
+    kind: "phone"
+  - src: "/work/agentic-commerce/01-home.webp"
+    alt: "Home screen: type what you need, with suggested searches"
+    kind: "phone"
+  - src: "/work/agentic-commerce/04-compare.webp"
+    alt: "Side-by-side comparison of three products"
+    kind: "phone"
+  - src: "/work/agentic-commerce/05-saved.webp"
+    alt: "Saved products, with price watching"
+    kind: "phone"
+  - src: "/work/agentic-commerce/06-arabic-home.webp"
+    alt: "The home screen in Arabic, right to left"
+    kind: "phone"
+---
+
+## The problem
+
+Buying something in Saudi Arabia online means opening five stores, searching each one twice (once in Arabic, once in English), comparing prices by hand, and still not knowing which product actually fits what you need. Store search ranks by what the store wants to sell, not by what you asked for.
+
+Generic AI shopping assistants promise to fix this, but they answer from memory: specs, prices and stock that may not be true, and the same answer for everyone.
+
+## What it does
+
+- **Aggregates.** One request searches live shopping results across Saudi stores in both languages and merges them into one list, priced in riyals.
+- **Understands the need.** A vague request becomes a search plan: category, must-haves, nice-to-haves and sort order. If it is still unclear, the agent asks one short question.
+- **Ranks for that need.** Every search gets its own scoring rubric, and every product gets a match score and a "why it fits" line.
+- **Personalises.** Searches and saved products shape what the shopper is shown next, with price watching on saved products.
+- **Stays honest.** Anything the agent says about a product comes from real product data, or it says it can't confirm.
+
+## Key decisions
+
+**Search both languages, then merge.**
+Arabic and English shoppers see different products for the same request. Each query is written in the other language and both are searched, so every shopper gets the full Saudi market in one ranked list. Results are cached, so repeat searches are fast and cheap.
+
+**A ranking built for each search, not one fixed formula.**
+What makes a good phone is not what makes a good stroller. For every search, an agent writes a rubric of up to 12 weighted criteria that add up to 100, specific to that product type and to the shopper's must-haves. Four agents then work through the results: eligibility (is this what was asked for?), listing facts (what does the listing actually say?), filter facets, and scoring against the rubric. Price and rating are scored in plain code, so the AI never does the maths. The result is a match score per product, with a one-line reason the shopper can read.
+
+**Fast first results, better results keep arriving.**
+The first ranked products appear while scoring continues in later rounds, up to 24 products per search. Shoppers start comparing straight away instead of waiting for the whole list. Product details are written only when a shopper opens a product.
+
+**Personalisation that the shopper agrees to.**
+With consent, the app learns from the shopper's searches and saved products and suggests products and searches for them, each with the reason it was suggested ("because you looked at…"). Saved products get price watching. Without consent, everything works, just without the personal layer, as Saudi data protection law (PDPL) requires.
+
+**Pay for each answer once.**
+A meaning-match step decides that "earbuds" and "earphones", or the same request in Arabic and English, are one search. The second shopper gets the stored, already-ranked answer: instant for them, and the AI work is paid for once. This is what keeps the cost per search low enough for a free pilot.
+
+**An assistant that isn't allowed to make things up.**
+Shoppers can ask questions about their results. Answers are built only from evidence: up to 10 products, 5 offers each and 40 evidence items such as specs, warranty, price and ratings. A validator rejects any answer that cites evidence it wasn't given, invents a figure or mixes languages; after one failed repair, the assistant says it can't confirm.
+
+## How a search works
+
+One request becomes nine stages, each doing one job:
+
+1. **Localization** writes the query in the other language.
+2. **Refinement** turns the request into a search plan, or asks one question.
+3. **Assessment plan** builds the scoring rubric, in parallel.
+4. **Retrieval** pulls and merges live shopping results in both languages.
+5. **Meaning match** reuses a stored, ranked answer when the search is the same.
+6. **Ranking** runs four agents: eligibility, listing facts, filter facets and scoring.
+7. **Scoring extension** keeps scoring deeper matches in later rounds.
+8. **Ranking localization** writes every criterion and "why it fits" line in both languages.
+9. **Product details** are written only when a shopper opens a product.
+
+## Beyond search
+
+- **Discover.** Twice a week, a worker collects new product launches from Saudi and Arab sources, has AI summarise them in its own words with every source linked, finds Saudi prices and sellers, and publishes the best ten, next to a "Picked for you" row from the shopper's own suggestions. News stories (price changes, Saudi availability, pre-orders, recalls) are next.
+- **Compare and save.** Side-by-side comparison of up to three products, and saved products with price watching.
+- **Both languages everywhere,** with right-to-left layouts, on Android and the web.
+
+Built on a NestJS API and worker, a Python AI service on Claude, Postgres, a React Native app and a web app, on one cloud server where deploys run only when checks pass.
+
+## What I learned
+
+- **Ranking is a product decision, not a model call.** Splitting it into a rubric, separate agents and plain-code maths made results explainable and tunable, and let each step be checked on its own.
+- **Make AI cost visible early.** Seeing the cost of each stage shaped the design: caching, shared answers between shoppers, and smaller models where quality held up.
+- **Record once, tune for free.** Saving one real run of a paid pipeline and replaying it lets rules and prompts be tuned against real data at no extra cost.
+- **Local rules belong in week one.** Data protection consent and Saudi SMS rules changed the personalisation and sign-in design. Finding them late would have meant rebuilding.

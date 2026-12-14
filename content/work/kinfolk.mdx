@@ -1,0 +1,72 @@
+---
+title: "Kinfolk"
+summary: "I wanted to reach founders of newly funded Gulf startups without sending AI spam. So I built an agent that reads the funding news, researches each company's own website and drafts a message where every claim traces back to the company's own words. Its first live run turned 83 news items into 10 checked drafts in three minutes."
+badge: "personal"
+role: "Built solo in one week"
+status: "Open source"
+order: 2
+stack: ["Python", "uv", "LiteLLM", "Claude Haiku", "Claude Sonnet", "httpx", "pydantic", "SQLite", "Telegram Bot API"]
+metrics:
+  - value: "3 min"
+    label: "from funding news to ready drafts"
+  - value: "9 of 10"
+    label: "drafts passed the fact-check, first live run"
+  - value: "0"
+    label: "wrong company websites in evals"
+  - value: "12 / 12"
+    label: "invented claims caught by the Checker"
+media:
+  - src: "/work/kinfolk/pipeline.svg"
+    alt: "Kinfolk pipeline: run script, sources, lead picker, find website, researcher, writer, checker, report and Telegram"
+    kind: "wide"
+  - src: "/work/kinfolk/telegram-cards-1.webp"
+    alt: "Kinfolk cards in Telegram: a ready one and a flagged one, with a table of links"
+    kind: "phone"
+  - src: "/work/kinfolk/telegram-cards-2.webp"
+    alt: "Kinfolk cards in Telegram: each message in a block you tap to copy"
+    kind: "phone"
+githubUrl: "https://github.com/gaju91/kinfolk"
+---
+## Why I built it
+
+Startups in Saudi Arabia and the UAE announce funding every week, and their founders are exactly who I want to work with. A good first message has to say something true and specific about their company. Doing that research by hand doesn't scale, and generic AI outreach tools produce the opposite: confident messages full of invented facts that founders delete on sight.
+
+So the goal was narrow: **write to the right founders, say only what their own website supports, and keep me in control of every send.**
+
+## What made it hard
+
+- **Finding the right company.** Funding news names a startup, not its website. Many names are shared by other companies, and guessing the wrong site means a message built on someone else's facts.
+- **Staying true.** Language models fill gaps with plausible details. One invented claim in a cold message is worse than no message at all.
+- **Knowing it works.** A pipeline of model calls can look fine on three examples and fail quietly on the fourth. I needed numbers, not impressions.
+
+## How I approached it
+
+**The model proposes, code verifies.** A research agent reads a few pages of the company's site and proposes facts, but code saves a fact only if its exact quote is on the page it read. Contacts are saved only if the company published them. Invented quotes are rejected before anything else sees them.
+
+**A second model checks the first.** The Writer drafts a short message and names the source of each sentence. A separate Checker compares every sentence with the exact quotes it cites, never with a summary, so a paraphrase can't sneak past it. A failed draft gets one rewrite, then reaches me flagged with what to fix.
+
+**Evals before trust.** Every step that calls a model has a labelled set, run against frozen fixtures so results don't change with the news: the Researcher found 10 of 11 websites with none wrong, and the Checker caught 12 of 12 bad sentences with no false alarms.
+
+**A human sends every message.** The agent never contacts anyone. It delivers a card to my phone with the draft to copy, who to reach and the source article, and I decide.
+
+## The first live run
+
+One command, about three minutes: 83 news items from four feeds became 14 leads, 10 researched websites and 10 drafts on my phone, 9 ready to send and 1 flagged.
+
+The misses were as useful as the hits:
+
+- **Two leads were refused on purpose.** Their names matched other companies' websites, and the Researcher rejected those sites instead of borrowing their facts.
+- **One site was built entirely in JavaScript,** so there was no text to read and no draft. A plain fetcher has limits, and the agent said so instead of guessing.
+- **One draft was flagged correctly.** It linked two features the company's site listed separately. The Checker caught the overstatement, and the card told me exactly which sentence to fix.
+
+## What I learned
+
+- **Verification has to be code, not another prompt.** Asking a model to "only use real facts" doesn't work; checking each quote against the page does.
+- **Evals change what you build.** The Researcher eval exposed a site that only answered on its `www.` address, a one-line fix I would never have found by reading outputs.
+- **The output format matters as much as the model.** The first Telegram cards were dense and hard to act on. Rebuilding them as a short table with a tap-to-copy message made the whole tool usable.
+
+## What's next
+
+- Drafts that use only the parts of my background that fit each company, so they read less like a CV.
+- Buttons on each card to mark a lead sent or skipped.
+- Harder Checker eval cases, and a reader for JavaScript-only sites.
