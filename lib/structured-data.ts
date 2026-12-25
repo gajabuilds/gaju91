@@ -1,3 +1,5 @@
+import { videoAccounts } from "@/lib/data/social";
+
 interface PersonSchema {
   "@context": "https://schema.org";
   "@type": "Person";
@@ -47,7 +49,11 @@ export function personSchema(): PersonSchema {
     "@type": "Person",
     name: "Gajanand Sharma",
     url: "https://gajanand.info",
-    sameAs: ["https://github.com/gaju91", "https://gajuhere.medium.com"],
+    sameAs: [
+      "https://github.com/gaju91",
+      "https://gajuhere.medium.com",
+      ...videoAccounts.map((account) => account.href),
+    ],
     jobTitle: "Software Engineer",
     knowsAbout: [
       "AI Engineering",

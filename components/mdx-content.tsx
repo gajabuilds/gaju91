@@ -1,6 +1,7 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
 import remarkGfm from "remark-gfm";
+import { AppClip } from "@/components/projects/app-clip";
 import { cn } from "@/lib/utils";
 import type { ComponentPropsWithoutRef } from "react";
 
@@ -115,6 +116,30 @@ const components = {
       className={cn("border-l-2 border-muted-foreground/30 pl-4 italic text-muted-foreground mb-6 py-1", className)}
       {...props}
     />
+  ),
+  AppClip: ({ className, ...props }: ComponentPropsWithoutRef<typeof AppClip> & { className?: string }) => (
+    <div className={cn("mb-8", className)}>
+      <AppClip {...props} />
+    </div>
+  ),
+  ClipPair: ({ children }: { children: React.ReactNode }) => (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 sm:mb-2">{children}</div>
+  ),
+  Screenshot: ({ src, alt, caption }: { src: string; alt: string; caption?: string }) => (
+    <figure className="mb-8">
+      <a href={src} target="_blank" rel="noopener noreferrer" className="block">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          className="w-full h-auto rounded-xl border border-border/60"
+        />
+      </a>
+      {caption && (
+        <figcaption className="text-sm text-muted-foreground mt-2.5 leading-relaxed">{caption}</figcaption>
+      )}
+    </figure>
   ),
   hr: ({ className, ...props }: ComponentPropsWithoutRef<"hr">) => (
     <hr className={cn("my-14 border-border", className)} {...props} />

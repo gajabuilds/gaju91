@@ -1,5 +1,6 @@
 import { ContactOptions } from "@/components/contact/contact-options";
 import { Github, Mail, Newspaper, Phone } from "lucide-react";
+import { videoAccounts } from "@/lib/data/social";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -31,6 +32,11 @@ const direct = [
   { href: "tel:+919875763585", label: "+91 98757 63585", icon: Phone },
   { href: "https://github.com/gaju91", label: "GitHub", icon: Github },
   { href: "https://gajuhere.medium.com", label: "Medium", icon: Newspaper },
+  ...videoAccounts.map(({ name, handle, href, icon }) => ({
+    href,
+    label: `${handle} on ${name}`,
+    icon,
+  })),
 ];
 
 export default function ContactPage() {

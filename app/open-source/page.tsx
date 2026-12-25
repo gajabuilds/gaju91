@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Open Source",
   description:
-    "Code you can read and run: Kinfolk, an outreach agent that fact-checks its own drafts, and FocusStation, a native macOS menu bar timer.",
+    "Code you can read and run: Casefile, an agent that checks ID documents and shows its proof, Kinfolk, an outreach agent that fact-checks its own drafts, and FocusStation, a native macOS menu bar timer.",
   alternates: {
     canonical: "https://gajanand.info/open-source",
   },
@@ -25,6 +25,25 @@ interface Project {
 }
 
 const projects: Project[] = [
+  {
+    name: "Casefile",
+    kind: "AI agent · Python and React · MIT license",
+    summary:
+      "Checks a customer's ID and papers against the regulator's own rules, and shows the page and exact words behind every finding. Built in seven days, on camera.",
+    points: [
+      "A fact whose quote isn't on the page is dropped",
+      "Plain code runs the rules, and a person makes every decision",
+      "Seven eval sets, one for each AI step, and about 470 automated tests",
+    ],
+    stack: ["Python", "MCP", "Evals", "React"],
+    github: "https://github.com/gajabuilds/casefile",
+    page: { href: "/projects/casefile", label: "Case study and videos" },
+    cover: {
+      src: "/work/casefile/clip-approve.webp",
+      alt: "Casefile's review page: passed checks, one open to show its page and quote",
+      fit: "cover",
+    },
+  },
   {
     name: "Kinfolk",
     kind: "AI agent · Python · MIT license",
@@ -82,7 +101,7 @@ export default function OpenSourcePage() {
         </p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {projects.map((project) => (
           <article
             key={project.name}

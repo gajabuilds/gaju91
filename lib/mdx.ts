@@ -13,6 +13,16 @@ export interface CaseStudyMedia {
   src: string;
   alt: string;
   kind: "phone" | "wide";
+  /** Shown on the case study's card only, when the page itself shows it another way. */
+  cardOnly?: boolean;
+}
+
+export interface CaseStudyVideo {
+  youtubeId: string;
+  label: string;
+  title: string;
+  length: string;
+  cover: string;
 }
 
 export interface CaseStudyFrontmatter {
@@ -25,6 +35,8 @@ export interface CaseStudyFrontmatter {
   stack: string[];
   metrics: CaseStudyMetric[];
   media: CaseStudyMedia[];
+  videosHeading?: string;
+  videos: CaseStudyVideo[];
   githubUrl?: string;
 }
 
@@ -48,6 +60,8 @@ function readCaseStudy(slug: string): CaseStudy {
     stack: data.stack || [],
     metrics: data.metrics || [],
     media: data.media || [],
+    videosHeading: data.videosHeading,
+    videos: data.videos || [],
     githubUrl: data.githubUrl,
     content,
   };

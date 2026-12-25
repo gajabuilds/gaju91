@@ -12,11 +12,11 @@ export function ProjectsGrid() {
         <section>
           <h2 className="text-2xl font-bold tracking-[-0.01em] mb-2">AI Work</h2>
           <p className="text-muted-foreground mb-8 max-w-xl">
-            Agents I&apos;ve designed and shipped. Open one for the full case study: how it works,
+            Agents I&apos;ve designed and built. Open one for the full case study: how it works,
             how it&apos;s checked, and the numbers.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {caseStudies.map((study) => (
               <CaseStudyCard key={study.slug} study={study} />
             ))}

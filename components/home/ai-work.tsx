@@ -11,11 +11,11 @@ export function AiWork() {
     <section className="py-12 sm:py-16">
       <SectionHeading
         eyebrow="AI Work"
-        title="Agents in production"
-        description="One built for a client and live with shoppers, one of my own that runs on public data. Each has a full case study: the problem, how it works, how it's checked, and the numbers."
+        title="Agents I've built"
+        description="One built for a client and live with shoppers, and two of my own that are open source. Each has a full case study: the problem, how it works, how it's checked, and the numbers."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {caseStudies.map((study) => (
           <CaseStudyCard key={study.slug} study={study} />
         ))}

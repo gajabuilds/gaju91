@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowLeft, Github } from "lucide-react";
 import { getAllCaseStudies, getCaseStudyBySlug } from "@/lib/mdx";
 import { MDXContent } from "@/components/mdx-content";
+import { VideoStrip } from "@/components/projects/video-strip";
 import { WorkBadge } from "@/components/projects/work-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -43,8 +44,9 @@ export default function CaseStudyPage({ params }: Props) {
     notFound();
   }
 
-  const wide = study.media.filter((m) => m.kind === "wide");
-  const phones = study.media.filter((m) => m.kind === "phone");
+  const media = study.media.filter((m) => !m.cardOnly);
+  const wide = media.filter((m) => m.kind === "wide");
+  const phones = media.filter((m) => m.kind === "phone");
 
   return (
     <article className="container pt-24 pb-16 max-w-4xl">
@@ -89,6 +91,10 @@ export default function CaseStudyPage({ params }: Props) {
           </div>
         ))}
       </section>
+
+      {study.videos.length > 0 && (
+        <VideoStrip heading={study.videosHeading ?? "Watch the build"} videos={study.videos} />
+      )}
 
       {wide.map((media) => (
         <figure key={media.src} className="mb-12 rounded-xl overflow-hidden border border-border/60">

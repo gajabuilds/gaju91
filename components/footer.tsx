@@ -1,6 +1,7 @@
 import Link from "@/components/new-tab-link";
 import Image from "next/image";
 import { ArrowRight, Github, Mail, Newspaper } from "lucide-react";
+import { videoAccounts } from "@/lib/data/social";
 import { getAllCaseStudies } from "@/lib/mdx";
 
 const siteLinks = [
@@ -10,6 +11,7 @@ const siteLinks = [
 ];
 
 const elsewhere = [
+  ...videoAccounts.map(({ name, href, icon }) => ({ href, label: name, icon })),
   { href: "https://github.com/gaju91", label: "GitHub", icon: Github },
   { href: "https://gajuhere.medium.com", label: "Medium", icon: Newspaper },
   { href: "mailto:gajanand742@gmail.com", label: "Email", icon: Mail },
