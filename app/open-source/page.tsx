@@ -55,7 +55,7 @@ const projects: Project[] = [
       "It never contacts anyone: drafts arrive in Telegram and you send them yourself",
     ],
     stack: ["Python", "Claude", "Evals", "Telegram"],
-    github: "https://github.com/gaju91/kinfolk",
+    github: "https://github.com/gajabuilds/kinfolk",
     page: { href: "/projects/kinfolk", label: "Read the case study" },
     cover: {
       src: "/work/kinfolk/pipeline.svg",
@@ -74,7 +74,7 @@ const projects: Project[] = [
       "No accounts, no cloud, no third-party libraries",
     ],
     stack: ["SwiftUI", "AppKit", "SwiftData"],
-    github: "https://github.com/gaju91/focusStation",
+    github: "https://github.com/gajabuilds/focusStation",
     page: { href: "/open-source/focusstation", label: "Download and details" },
     cover: {
       src: "/focusstation/guide/focus.png",
@@ -172,7 +172,7 @@ export default function OpenSourcePage() {
       </div>
 
       <a
-        href="https://github.com/gaju91"
+        href="https://github.com/gajabuilds"
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 mt-10 font-medium text-muted-foreground hover:text-foreground transition-colors"

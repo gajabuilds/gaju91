@@ -51,7 +51,7 @@ export default async function FocusStationPage() {
   const release = await getLatestRelease();
   const downloadUrl = release
     ? release.asset.browser_download_url
-    : "https://github.com/gaju91/focusStation/releases/latest";
+    : "https://github.com/gajabuilds/focusStation/releases/latest";
 
   return (
     <div className="container pt-16 sm:pt-24 pb-12">
@@ -94,7 +94,7 @@ export default async function FocusStationPage() {
             Download for Mac
           </a>
           <a
-            href="https://github.com/gaju91/focusStation"
+            href="https://github.com/gajabuilds/focusStation"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 h-11 px-5 rounded-md border font-medium hover:bg-muted transition-colors"
@@ -207,7 +207,7 @@ export default async function FocusStationPage() {
 
       <section className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm">
         <a
-          href="https://github.com/gaju91/focusStation/releases"
+          href="https://github.com/gajabuilds/focusStation/releases"
           target="_blank"
           rel="noopener noreferrer"
           className="text-muted-foreground hover:text-foreground transition-colors"

@@ -15,7 +15,7 @@ export async function getLatestRelease(): Promise<{
 } | null> {
   try {
     const res = await fetch(
-      "https://api.github.com/repos/gaju91/focusStation/releases/latest",
+      "https://api.github.com/repos/gajabuilds/focusStation/releases/latest",
       { next: { revalidate: 0 } }
     );
     if (!res.ok) return null;

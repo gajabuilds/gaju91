@@ -71,7 +71,7 @@ export const projects: Project[] = [
       "Slack API",
       "Nginx",
     ],
-    githubUrl: "https://github.com/gaju91/reffy",
+    githubUrl: "https://github.com/gajabuilds/reffy",
     liveUrl: "https://www.teamref.org",
   },
 ];

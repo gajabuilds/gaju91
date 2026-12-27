@@ -50,7 +50,7 @@ export function personSchema(): PersonSchema {
     name: "Gajanand Sharma",
     url: "https://gajanand.info",
     sameAs: [
-      "https://github.com/gaju91",
+      "https://github.com/gajabuilds",
       "https://gajuhere.medium.com",
       ...videoAccounts.map((account) => account.href),
     ],
