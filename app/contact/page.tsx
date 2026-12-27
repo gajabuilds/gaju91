@@ -1,5 +1,5 @@
 import { ContactOptions } from "@/components/contact/contact-options";
-import { Github, Mail, Newspaper, Phone } from "lucide-react";
+import { Github, Mail, MessageCircle, Newspaper, Phone } from "lucide-react";
 import { videoAccounts } from "@/lib/data/social";
 import type { Metadata } from "next";
 
@@ -30,7 +30,8 @@ const steps = [
 const direct = [
   { href: "mailto:gajanand742@gmail.com", label: "gajanand742@gmail.com", icon: Mail },
   { href: "tel:+919875763585", label: "+91 98757 63585", icon: Phone },
-  { href: "https://github.com/gaju91", label: "GitHub", icon: Github },
+  { href: "https://wa.me/919875763585", label: "WhatsApp", icon: MessageCircle },
+  { href: "https://github.com/gajabuilds", label: "GitHub", icon: Github },
   { href: "https://gajuhere.medium.com", label: "Medium", icon: Newspaper },
   ...videoAccounts.map(({ name, handle, href, icon }) => ({
     href,
