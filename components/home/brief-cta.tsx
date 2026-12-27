@@ -11,14 +11,19 @@ export function BriefCta() {
         </h2>
         <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mt-4">
           Send three lines: the problem, who it&apos;s for and your deadline. You get a plan and an
-          estimate within 24 hours.
+          estimate within 24 hours, running cost included. Or take twenty minutes on a call.
         </p>
-        <Button asChild size="lg" className="gap-2 text-base mt-8">
-          <Link href="/contact">
-            Send the Brief
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </Button>
+        <div className="flex flex-wrap gap-3 mt-8">
+          <Button asChild size="lg" className="gap-2 text-base">
+            <Link href="/contact">
+              Send the Brief
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+          <Button asChild variant="outline" size="lg" className="gap-2 text-base">
+            <Link href="/contact#call">Book 20 minutes</Link>
+          </Button>
+        </div>
       </div>
     </section>
   );

@@ -6,13 +6,13 @@ import { CalendarDays, FileText } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { cn } from "@/lib/utils";
 
-const CALENDLY_URL = "https://calendly.com/gaju91/30min";
+const CALENDLY_URL = "https://calendly.com/gajabuilds/20min";
 
 type Option = "brief" | "call";
 
 const options: { id: Option; label: string; icon: typeof FileText }[] = [
   { id: "brief", label: "Send a brief", icon: FileText },
-  { id: "call", label: "Book a call", icon: CalendarDays },
+  { id: "call", label: "Book 20 minutes", icon: CalendarDays },
 ];
 
 // Calendly's free plan ignores embed colors, so dark mode inverts the light
@@ -47,7 +47,7 @@ function CalendlyEmbed() {
     <iframe
       // Calendly's page loads only when someone opens this tab.
       src={`${CALENDLY_URL}?${params.toString()}`}
-      title="Book a call with Gajanand Sharma"
+      title="Book 20 minutes with Gajanand Sharma"
       scrolling="no"
       className="w-full rounded-xl border-0 bg-white transition-[height] duration-300"
       style={{ height, filter: dark ? DARK_FILTER : undefined }}
@@ -58,6 +58,10 @@ function CalendlyEmbed() {
 
 export function ContactOptions() {
   const [active, setActive] = useState<Option>("brief");
+
+  useEffect(() => {
+    if (window.location.hash === "#call") setActive("call");
+  }, []);
 
   return (
     <div>
@@ -87,7 +91,7 @@ export function ContactOptions() {
       ) : (
         <div>
           <p className="text-sm text-muted-foreground mb-4">
-            A 30-minute call to talk through the problem. Pick any time that suits you.
+            Twenty minutes on Google Meet, evenings IST. Bring one thing in your business you would hand to an agent.
           </p>
           <CalendlyEmbed />
         </div>

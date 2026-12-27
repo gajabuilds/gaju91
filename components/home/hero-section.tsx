@@ -18,8 +18,8 @@ export function HeroSection() {
         </h1>
 
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed mt-6">
-          For startups and operations teams, from the first brief to production. Every agent I ship
-          is checked against real evidence and measured with evals, so you can trust what it does.
+          They run your business 24/7, at a cost you can see. I run the machine, you get the
+          results. Every agent is tested on real cases before it touches your work.
         </p>
 
         <div className="flex flex-wrap gap-3 mt-10">
@@ -30,6 +30,9 @@ export function HeroSection() {
             </Link>
           </Button>
           <Button asChild variant="outline" size="lg" className="gap-2 text-base">
+            <Link href="/contact#call">Book 20 minutes</Link>
+          </Button>
+          <Button asChild variant="ghost" size="lg" className="gap-2 text-base">
             <Link href="/projects">See the agents</Link>
           </Button>
         </div>
